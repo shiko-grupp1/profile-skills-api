@@ -1,0 +1,8 @@
+﻿using Application.DTOs;
+
+namespace Application.Interfaces;
+
+public interface ISkillService
+{
+	Task<IEnumerable<SkillDto>> GetAllByUserIdAsync(Guid userId);
+}
