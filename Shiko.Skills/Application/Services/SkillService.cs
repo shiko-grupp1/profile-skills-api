@@ -15,4 +15,17 @@ public class SkillService(ISkillRepository repository) : ISkillService
 			x.Name
 		));
 	}
+
+	public async Task<SkillDto> CreateAsync(Guid userId, CreateSkillDto dto)
+	{
+		var skill = new Domain.Entities.Skill(
+			userId,
+			dto.Name
+		);
+		var created = await repository.AddAsync(skill);
+		return new SkillDto(
+			created.Id,
+			created.Name
+		);
+	}
 }

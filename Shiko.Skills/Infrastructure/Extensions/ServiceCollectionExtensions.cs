@@ -4,6 +4,8 @@ using Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Application.Interfaces;
+using Application.Services;
 
 namespace Infrastructure.Extensions;
 
@@ -18,6 +20,8 @@ public static class ServiceCollectionExtensions
 				configuration.GetConnectionString("DefaultConnection")));
 
 		services.AddScoped<ISkillRepository, SkillRepository>();
+
+		services.AddScoped<ISkillService, SkillService>();
 
 		return services;
 	}
