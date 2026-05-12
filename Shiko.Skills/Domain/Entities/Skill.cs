@@ -16,4 +16,11 @@ public class Skill
 		UserId = userId;
 		Name = name;
 	}
+
+	public Skill(Guid id, Guid userId, string name) 
+	{
+		Id = id;
+		UserId = userId;
+		Name = name;
+	}
 }
