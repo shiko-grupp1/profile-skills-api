@@ -49,8 +49,16 @@ app.MapGet("/users/{userId:guid}/skills",
 app.MapPost("/users/{userId:guid}/skills",
 	async (Guid userId, CreateSkillDto dto, ISkillService service) =>
 	{
-		var skill = await service.CreateAsync(userId, dto);
-		return Results.Created($"/users/{userId}/skills/{skill.Id}", skill);
+		try
+		{
+			var skill = await service.CreateAsync(userId, dto);
+
+			return Results.Created($"/users/{userId}/skills/{skill.Id}", skill);
+		}
+		catch (Exception ex)
+		{
+			return Results.BadRequest(ex.Message);
+		}
 	}
 );
 
