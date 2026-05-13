@@ -10,8 +10,21 @@ builder.Services.AddInfrastructure(builder.Configuration);
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+builder.Services.AddCors(options =>
+{
+	options.AddPolicy("Frontend", policy =>
+	{
+		policy
+			.WithOrigins("http://localhost:3000")
+			.AllowAnyHeader()
+			.AllowAnyMethod();
+	});
+});
+
 var app = builder.Build();
 
+app.UseCors("Frontend");
 
 if (app.Environment.IsDevelopment())
 {
@@ -38,6 +51,15 @@ app.MapPost("/users/{userId:guid}/skills",
 	{
 		var skill = await service.CreateAsync(userId, dto);
 		return Results.Created($"/users/{userId}/skills/{skill.Id}", skill);
+	}
+);
+
+app.MapDelete("/skills/{id:guid}",
+	async (Guid id, ISkillService service) =>
+	{
+		await service.DeleteAsync(id);
+
+		return Results.NoContent();
 	}
 );
 

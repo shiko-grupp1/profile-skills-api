@@ -28,4 +28,9 @@ public class SkillService(ISkillRepository repository) : ISkillService
 			created.Name
 		);
 	}
+
+	public async Task DeleteAsync(Guid id)
+	{
+		await repository.DeleteAsync( id );
+	}
 }

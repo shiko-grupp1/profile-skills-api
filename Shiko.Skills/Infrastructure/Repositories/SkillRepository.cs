@@ -35,4 +35,17 @@ public class SkillRepository(SkillsDbContext context)
 
 		return new Skill(entity.Id, entity.UserId, entity.Name);
 	}
+
+	public async Task DeleteAsync(Guid id)
+	{
+		var entity = await context.Skills
+			.FirstOrDefaultAsync(x => x.Id == id);
+
+		if (entity is null)
+			return;
+
+		context.Skills.Remove(entity);
+		await context.SaveChangesAsync();
+		
+	}
 }
